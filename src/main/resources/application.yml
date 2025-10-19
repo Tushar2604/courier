@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/p2pcourier
+    username: p2puser
+    password: p2ppass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+aws:
+  s3:
+    bucket: test-bucket
+    region: us-east-1
+    access-key: test
+    secret-key: test
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost/jwks.json
+
+app:
+  async:
+    core-pool-size: 10
+    max-pool-size: 50
+    queue-capacity: 500
+
